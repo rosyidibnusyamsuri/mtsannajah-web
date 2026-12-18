@@ -3,107 +3,144 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){try{var t=localStorage.getItem('mts_theme');if(!t)t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){}})()</script>
 <title>Admin — Portal MTs An-Najah</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0f3d2e">
-<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="icon" href="assets/img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Lora:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/admin.css">
 </head>
 <body class="admin-body" data-page="admin">
 
-<!-- Masuk -->
 <main id="layar-masuk" hidden>
   <form class="login-kartu" id="form-masuk" autocomplete="on">
     <img src="assets/img/logo.png" alt="" width="64" height="64">
     <h1>Admin Portal Informasi</h1>
     <p class="sub">MTs An-Najah Pebayuran</p>
     <div class="galat" id="galat-masuk" hidden></div>
-    <div class="bidang">
-      <label for="sandi">Kata sandi admin</label>
-      <input id="sandi" type="password" autocomplete="current-password" required>
-    </div>
+    <div class="bidang"><label for="sandi">Kata sandi admin</label><input id="sandi" type="password" autocomplete="current-password" required></div>
     <button class="tombol tombol-hijau" style="width:100%" type="submit">Masuk</button>
     <p style="text-align:center;margin:18px 0 0;font-size:.85rem"><a href="./">← Kembali ke situs</a></p>
   </form>
 </main>
 
-<!-- Dasbor -->
 <div id="layar-admin" hidden>
-  <div class="admin-bar">
-    <div class="wadah">
-      <strong><img src="assets/img/logo.png" alt="">Admin Portal Informasi</strong>
-      <div style="display:flex;gap:10px;align-items:center">
-        <a class="tombol tombol-garis tombol-kecil" href="./" target="_blank">Lihat situs</a>
-        <button class="tombol tombol-garis tombol-kecil" id="btn-keluar" type="button">Keluar</button>
-      </div>
+  <div class="admin-bar"><div class="wadah">
+    <strong><img src="assets/img/logo.png" alt="">Admin Portal Informasi</strong>
+    <div class="bar-aksi">
+      <a class="tombol tombol-garis tombol-kecil" href="./" target="_blank">Lihat situs</a>
+      <button class="tombol tombol-garis tombol-kecil" id="btn-keluar" type="button">Keluar</button>
     </div>
-  </div>
+  </div></div>
 
-  <div class="wadah admin-isi">
+  <!-- DAFTAR -->
+  <div class="wadah admin-isi" id="v-daftar">
+    <div class="admin-stat">
+      <div class="stat"><small>Pengunjung hari ini</small><strong id="s-hari">–</strong></div>
+      <div class="stat"><small>Bulan ini</small><strong id="s-bulan">–</strong></div>
+      <div class="stat"><small>Total kunjungan</small><strong id="s-total">–</strong></div>
+      <div class="stat"><small>Asisten AI</small><strong id="s-ai" style="font-size:1.1rem">–</strong></div>
+      <div class="stat stat-grafik"><small>30 hari terakhir</small><div id="s-grafik"></div></div>
+    </div>
     <div class="admin-alat">
-      <button class="tombol tombol-emas tombol-kecil" id="btn-baru" type="button">+ Informasi baru</button>
+      <button class="tombol tombol-emas tombol-kecil" id="btn-baru" type="button">+ Tulis informasi baru</button>
+      <button class="tombol tombol-garis-hijau tombol-kecil" id="btn-gdocs" type="button" title="Buat dokumen kosong lalu tulis langsung di Google Dokumen">Buat di Google Docs</button>
       <button class="tombol tombol-garis-hijau tombol-kecil" id="btn-scan" type="button" title="Daftarkan Google Dokumen di folder yang belum terdata">Impor dari folder</button>
-      <button class="tombol tombol-garis-hijau tombol-kecil" id="btn-sync-semua" type="button" title="Perbarui isi semua informasi yang terbit dari Google Dokumen">Sinkronkan semua</button>
+      <button class="tombol tombol-garis-hijau tombol-kecil" id="btn-sync-semua" type="button" title="Perbarui isi, indeks AI, dan PDF semua informasi yang terbit">Sinkronkan semua</button>
       <span class="spasi"></span>
       <a class="tombol tombol-garis-hijau tombol-kecil" id="tautan-folder" href="#" target="_blank" rel="noopener">Buka folder Drive</a>
     </div>
     <div class="progres" id="progres"><i></i></div>
     <div class="admin-tabel-wrap">
       <table class="admin-tabel">
-        <thead><tr><th>Judul</th><th>Kategori</th><th>Tanggal</th><th>Status</th><th>Dibaca</th><th>Aksi</th></tr></thead>
-        <tbody id="tbody"><tr><td colspan="6" style="padding:30px;text-align:center;color:#777">Memuat…</td></tr></tbody>
+        <thead><tr><th>Judul</th><th>Kategori</th><th>Tanggal</th><th>Status</th><th>Dilihat</th><th>Aksi</th></tr></thead>
+        <tbody id="tbody"><tr><td colspan="6" style="padding:30px;text-align:center">Memuat…</td></tr></tbody>
       </table>
     </div>
-    <p style="color:#6b6b60;font-size:.84rem;margin-top:14px">
-      Cara kerja: klik <b>+ Informasi baru</b> → Google Dokumen terbuka → tulis isi dan sisipkan foto → kembali ke sini, atur status menjadi <b>Terbit</b>.
-      Perubahan di Google Dokumen masuk ke web otomatis tiap jam, atau segera dengan tombol <b>Sinkron</b>.
-    </p>
   </div>
-</div>
 
-<!-- Modal: informasi baru -->
-<div class="modal-latar" id="modal-baru">
-  <form class="modal" id="form-baru">
-    <h2>Informasi baru</h2>
-    <div class="galat" id="galat-baru" hidden></div>
-    <div class="bidang"><label for="b-judul">Judul</label><input id="b-judul" required maxlength="150" placeholder="Contoh: Surat Edaran Libur Semester Ganjil"></div>
-    <div class="baris2">
-      <div class="bidang"><label for="b-label">Kategori</label><select id="b-label"></select></div>
-      <div class="bidang"><label for="b-tgl">Tanggal</label><input id="b-tgl" type="date" required></div>
+  <!-- EDITOR -->
+  <div class="wadah admin-isi editor" id="v-edit" hidden>
+    <div class="editor-kepala">
+      <h2 id="e-judul-hal">Tulis informasi baru</h2>
+      <button class="tombol tombol-garis-hijau tombol-kecil" type="button" id="btn-kembali">← Kembali</button>
     </div>
-    <p style="color:#6b6b60;font-size:.86rem;margin:0 0 16px">Google Dokumen kosong akan dibuat di folder portal dan dibuka di tab baru. Status awal: <b>Draf</b> (belum tampil di web).</p>
-    <div class="modal-aksi">
-      <button class="tombol tombol-garis-hijau tombol-kecil" type="button" data-tutup>Batal</button>
-      <button class="tombol tombol-hijau tombol-kecil" type="submit">Buat dan buka Dokumen</button>
-    </div>
-  </form>
-</div>
-
-<!-- Modal: pengaturan informasi -->
-<div class="modal-latar" id="modal-edit">
-  <form class="modal" id="form-edit">
-    <h2>Pengaturan informasi</h2>
     <div class="galat" id="galat-edit" hidden></div>
-    <input type="hidden" id="e-id">
-    <div class="bidang"><label for="e-judul">Judul</label><input id="e-judul" required maxlength="150"></div>
-    <div class="baris2">
-      <div class="bidang"><label for="e-label">Kategori</label><select id="e-label"></select></div>
-      <div class="bidang"><label for="e-tgl">Tanggal</label><input id="e-tgl" type="date" required></div>
+
+    <div class="bidang"><label for="f-judul">Judul</label><input id="f-judul" maxlength="150" placeholder="Contoh: Surat Edaran Jadwal Ujian Madrasah"></div>
+    <div class="baris3">
+      <div class="bidang"><label for="f-label">Kategori</label><select id="f-label"></select></div>
+      <div class="bidang"><label for="f-tgl">Tanggal</label><input id="f-tgl" type="date"></div>
+      <div class="bidang"><label for="f-slug">Alamat (slug) — kosongkan agar otomatis</label><input id="f-slug" placeholder="jadwal-ujian-madrasah"></div>
     </div>
-    <div class="bidang"><label for="e-ringkas">Ringkasan</label><textarea id="e-ringkas" maxlength="400"></textarea><small>Tampil di kartu dan pratinjau WhatsApp. Kosongkan lalu klik Sinkron untuk diisi otomatis dari paragraf pertama.</small></div>
-    <div class="bidang"><label for="e-lampiran">Tautan lampiran (opsional)</label><input id="e-lampiran" type="url" placeholder="https://drive.google.com/file/d/…/view"><small>Misalnya berkas PDF surat edaran di Google Drive (bagikan: “Siapa saja yang memiliki link”).</small></div>
-    <div class="baris2">
-      <div class="bidang"><label for="e-status">Status</label><select id="e-status"><option value="draf">Draf (disembunyikan)</option><option value="terbit">Terbit (tampil di web)</option></select></div>
-      <div class="bidang"><label>&nbsp;</label><label class="centang" style="padding-top:11px"><input type="checkbox" id="e-pin"> Tandai “Penting” (spanduk beranda)</label></div>
+    <div class="bidang"><label for="f-ringkas">Ringkasan singkat (tampil di daftar dan pratinjau WhatsApp)</label><textarea id="f-ringkas" rows="2" maxlength="400"></textarea></div>
+
+    <div class="kotak">
+      <h3>Foto sampul</h3>
+      <div class="sampul">
+        <div class="sampul-pratinjau" id="sampul-pr"><span>Belum ada foto</span></div>
+        <div class="sampul-isi">
+          <input type="file" id="f-sampul" accept="image/jpeg,image/png,image/webp">
+          <div class="bidang" style="margin:10px 0 0"><label for="f-ketfoto">Keterangan foto (opsional)</label><input id="f-ketfoto" maxlength="200"></div>
+          <button class="tombol tombol-garis-hijau tombol-kecil" type="button" id="btn-hapus-sampul" hidden>Hapus foto sampul</button>
+          <small>Foto tampil utuh (tidak dipotong) di bagian atas tulisan dan di daftar. Otomatis diperkecil agar ringan.</small>
+        </div>
+      </div>
     </div>
-    <div class="modal-aksi">
-      <button class="tombol tombol-garis-hijau tombol-kecil" type="button" data-tutup>Batal</button>
-      <button class="tombol tombol-hijau tombol-kecil" type="submit">Simpan</button>
+
+    <div class="admin-hint" id="catatan-kunci" hidden>
+      Tulisan ini berasal dari file Word atau memuat tabel/format khusus, sehingga isinya diedit langsung di Google Dokumen agar format tidak hilang.
+      Setelah selesai mengedit, klik <b>Rapikan ulang &amp; sinkron</b>. Anda juga bisa mengganti seluruh isinya dengan mengunggah file Word baru di bawah.
     </div>
-  </form>
+    <div class="bidang" id="kotak-isi">
+      <label for="f-isi">Isi tulisan</label>
+      <div class="admin-hint">
+        Satu baris = satu paragraf. Teks Arab dikenali otomatis. Gunakan tombol di bawah, atau ketik:
+        <code># Judul bagian</code> <code>&gt; terjemahan</code> (miring, di bawah kutipan Arab) <code>**tebal**</code> <code>- butir</code> <code>1. nomor</code> <code>[teks](https://alamat)</code>
+      </div>
+      <div class="alat-editor" role="toolbar" aria-label="Alat penulisan">
+        <button type="button" data-ins="h">Judul</button><button type="button" data-ins="h2">Sub</button>
+        <button type="button" data-ins="b"><b>B</b></button><button type="button" data-ins="tr"><i>Terjemah</i></button>
+        <button type="button" data-ins="ul">• Daftar</button><button type="button" data-ins="ol">1. Nomor</button>
+        <button type="button" data-ins="a">Tautan</button><button type="button" data-ins="foto">+ Foto</button>
+        <span class="spasi"></span>
+        <button type="button" id="tab-tulis" aria-pressed="true">Tulis</button><button type="button" id="tab-pratinjau" aria-pressed="false">Pratinjau</button>
+      </div>
+      <textarea id="f-isi" class="editor-teks" spellcheck="false"></textarea>
+      <div class="prose pratinjau-isi" id="pratinjau-isi" hidden></div>
+      <input type="file" id="f-fotoisi" accept="image/jpeg,image/png,image/webp" hidden>
+    </div>
+
+    <div class="kotak">
+      <h3>Atau unggah file Word (.docx)</h3>
+      <input type="file" id="f-docx" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+      <small>Tabel, huruf tebal, daftar, dan tautan dari Word ikut tampil. Judul tidak perlu ditulis lagi di dalam file. Jika file dipilih, kotak isi di atas tidak dipakai.</small>
+    </div>
+
+    <div class="kotak">
+      <h3>Lampiran untuk diunduh <small>(surat edaran, formulir, dll.)</small></h3>
+      <ul class="lamp-daftar" id="lamp-daftar"></ul>
+      <input type="file" id="f-lamp" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.jpg,.jpeg,.png,.webp" multiple>
+      <small>PDF, Word, Excel, PowerPoint, atau gambar. Maksimal 10 MB per berkas.</small>
+      <label class="centang" style="margin-top:12px"><input type="checkbox" id="f-autopdf"> Sediakan juga unduhan PDF otomatis dari isi tulisan (cocok untuk surat edaran)</label>
+    </div>
+
+    <div class="baris3">
+      <div class="bidang"><label for="f-status">Status</label><select id="f-status"><option value="terbit">Terbit (tampil di web)</option><option value="draf">Draf (disembunyikan)</option></select></div>
+      <div class="bidang"><label>&nbsp;</label><label class="centang" style="padding-top:11px"><input type="checkbox" id="f-pin"> Tandai “Penting” (tampil di pita Info Terbaru)</label></div>
+    </div>
+
+    <div class="btn-row">
+      <button class="tombol tombol-emas" type="button" id="btn-simpan">Simpan dan terbitkan</button>
+      <button class="tombol tombol-garis-hijau" type="button" id="btn-rapikan" hidden>Rapikan ulang &amp; sinkron</button>
+      <a class="tombol tombol-garis-hijau" id="tautan-docs" href="#" target="_blank" rel="noopener" hidden>Buka di Google Docs</a>
+      <a class="tombol tombol-garis-hijau" id="tautan-lihat" href="#" target="_blank" rel="noopener" hidden>Lihat di situs</a>
+    </div>
+  </div>
 </div>
 
 <div class="toast" id="toast" role="status"></div>

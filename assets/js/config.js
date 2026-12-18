@@ -24,8 +24,15 @@ window.PORTAL = {
   ayatTerjemah: '“Dan katakanlah: Ya Tuhanku, tambahkanlah ilmu kepadaku.” (QS. Thaha: 114)',
 
   // Alamat API. '/api' = lewat Worker Cloudflare (disarankan).
-  // Untuk uji coba tanpa Worker, isi dengan URL /exec dari Apps Script.
   api: '/api',
+
+  // Contoh pertanyaan untuk Asisten AI (tombol cepat)
+  pertanyaanContoh: [
+    'Kapan Ujian Madrasah?',
+    'Apa surat edaran terbaru?',
+    'Kapan jadwal libur?',
+    'Bagaimana jadwal kegiatan bulan ini?'
+  ],
 
   // Daftar kategori (urutan tampil). Harus sama dengan APP.LABELS di Kode.gs.
   labels: ['Surat Edaran', 'Info Kegiatan', 'Pengumuman', 'Prestasi', 'Akademik'],
