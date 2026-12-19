@@ -77,10 +77,11 @@
     return '<a class="kartu' + (unggul ? ' kartu-unggul' : '') + '" href="' + href + '">' + f +
       '<div class="kartu-isi"><span class="rubrik">' + esc(it.label) + '</span>' +
       '<h3>' + esc(it.title) + '</h3>' +
-      (it.excerpt ? '<p>' + esc(it.excerpt) + '</p>' : '') +
+      (it.excerpt ? '<p>' + tebal(it.excerpt) + '</p>' : '') +
       '<div class="meta"><span>' + ikon('kalender', 14) + esc(tgl(it.date)) + '</span>' +
       '<span>' + ikon('mata', 14) + num(it.views) + ' dilihat</span></div></div></a>';
   }
+  function tebal(t) { return esc(t).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\*\*/g, ''); }
   function skeleton(n) {
     var h = '';
     for (var i = 0; i < n; i++) {
@@ -157,7 +158,7 @@
     var kontak = rows.map(function (r) { return '<li>' + ikon(r[0], 18) + '<span>' + r[1] + '</span></li>'; }).join('');
     var home = B || './';
     var html =
-      '<footer class="situs-footer"><div class="wadah"><div class="footer-grid">' +
+      '<footer class="situs-footer" id="kontak"><div class="wadah"><div class="footer-grid">' +
       '<div><div class="footer-merek"><img src="' + B + 'assets/img/logo.png" alt="" width="52" height="52" onerror="this.onerror=null;this.src=\'' + B + 'assets/img/logo.svg\'">' +
       '<div><strong>' + esc(C.namaLengkap || '') + '</strong><small>' + esc(C.naungan || '') + '</small></div></div>' +
       '<p>Portal informasi resmi untuk wali santri: surat edaran, pengumuman, dan dokumentasi kegiatan.</p>' +
@@ -168,6 +169,8 @@
       '<div class="footer-bawah"><span>© ' + new Date().getFullYear() + ' ' + esc(C.namaLengkap || '') + '. Hak cipta dilindungi.</span><span>mtsannajahpebayuran.my.id</span></div></div></footer>' +
       '<button class="ke-atas" id="ke-atas" type="button" aria-label="Kembali ke atas"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15l7-7 7 7"/></svg></button>' +
       '<button class="fab-ai" id="fab-ai" type="button" aria-label="Tanya asisten AI">' + ikon('bintang', 20) + '<span>Tanya AI</span></button>';
+    // bersihkan footer/tombol sisa (mis. dari halaman lama yang masih tersimpan di cache) agar tidak ganda
+    Array.prototype.slice.call(document.querySelectorAll('footer, #ke-atas, #fab-ai')).forEach(function (el) { el.parentNode.removeChild(el); });
     BODY.insertAdjacentHTML('beforeend', html);
     var up = $('#ke-atas');
     up.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
@@ -210,7 +213,7 @@
       if (!d.items.length) return;
       var items = d.items.slice().sort(function (a, b) { return (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0); });
       var h = items.map(function (it) { return '<a href="' + B + 'info/' + encodeURIComponent(it.slug) + '">' + esc(it.title) + '</a>'; }).join('');
-      box.innerHTML = h;
+      if (box.getAttribute('data-h') !== h) { box.innerHTML = h; box.setAttribute('data-h', h); }
       t.hidden = false;
     }).catch(function () { /* abaikan */ });
   }
@@ -321,5 +324,20 @@
     hitung();
     if (PAGE === 'beranda') beranda();
     if (PAGE === 'informasi') daftar();
+    // segarkan otomatis agar perangkat yang sedang terbuka ikut menerima pembaruan dari admin
+    var terakhir = Date.now();
+    function segarkan() {
+      if (document.hidden || Date.now() - terakhir < 45000) return;
+      terakhir = Date.now();
+      ticker();
+      if (PAGE === 'beranda') {
+        api({ action: 'list', limit: 7 }).then(function (d) {
+          var g = $('#kabar-baru'); if (!g || !d.items.length) return; var h = d.items.map(function (it, i) { return kartu(it, i === 0); }).join(''); if (g.getAttribute('data-h') !== h) { g.innerHTML = h; g.setAttribute('data-h', h); }
+        }).catch(function () {});
+        api({ action: 'stats' }).then(isiStatistik).catch(function () {});
+      }
+    }
+    setInterval(segarkan, 60000);
+    document.addEventListener('visibilitychange', segarkan);
   });
 })();
