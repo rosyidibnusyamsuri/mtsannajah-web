@@ -116,7 +116,6 @@ button { font-family: inherit; }
 
 /* ---------- Hero beranda ---------- */
 .hero { position: relative; color: #fff; overflow: hidden; background: radial-gradient(900px 420px at 85% -10%, rgba(217, 187, 108, .22), transparent 60%), linear-gradient(135deg, var(--g950), var(--g800) 60%, var(--g700)); }
-.hero::before { content: ''; position: absolute; inset: 0; pointer-events: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23d9bb6c' stroke-opacity='.15'%3E%3Cpath d='M36 6l30 30-30 30L6 36z'/%3E%3Cpath d='M18 18h36v36H18z'/%3E%3C/g%3E%3C/svg%3E"); }
 .hero .wadah { position: relative; display: grid; grid-template-columns: 1.15fr .85fr; gap: 44px; padding: 54px 0 62px; align-items: center; }
 .eyebrow { display: inline-flex; align-items: center; gap: 10px; color: var(--gold-l); font-weight: 700; font-size: .78rem; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 16px; }
 .eyebrow::before { content: ''; width: 28px; height: 2px; background: var(--gold-l); }
