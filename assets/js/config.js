@@ -12,10 +12,10 @@ window.PORTAL = {
   alamat: '',          // contoh: 'Jl. ... No. ..., Desa ..., Kec. Pebayuran, Kab. Bekasi'
   telepon: '',         // contoh: '021-xxxxxxx'
   whatsapp: '',        // format internasional tanpa +, contoh: '6281234567890'
-  email: '',           // contoh: 'info@mtsannajahpebayuran.my.id'
+  email: 'annajah.mts@gmail.com',
   instagram: '',       // contoh: 'https://instagram.com/akun'
   youtube: '',         // contoh: 'https://youtube.com/@akun'
-  jamLayanan: 'Senin – Sabtu, 07.30 – 15.00 WIB',
+  jamLayanan: 'Sabtu – Kamis, 07.30 – 15.00 WIB',
 
   // Teks bagian "Tentang"
   tentang: 'MTs An-Najah adalah jenjang Madrasah Tsanawiyah di bawah naungan Pesantren Islam Hidayatunnajah, Bekasi. ' +
